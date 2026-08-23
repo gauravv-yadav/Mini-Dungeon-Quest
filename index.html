@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mini Dungeon Quest — Forest Survival</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="vignette"></div>
+<div id="fog-overlay"></div>
+
+<!-- ============ WEAPON SELECT SCREEN ============ -->
+<section id="select-screen" class="screen">
+  <h1 class="game-title">MINI DUNGEON QUEST</h1>
+  <p class="game-subtitle">FOREST SURVIVAL — Choose your weapon and hold the line for 3 waves.</p>
+
+  <div id="weapon-cards"></div>
+
+  <button id="start-btn" class="action-btn" disabled>Select a weapon first</button>
+
+  <div class="controls-hint">
+    <span><b>WASD</b> Move</span>
+    <span><b>Mouse</b> Aim</span>
+    <span><b>Click / Space</b> Attack</span>
+    <span><b>P</b> Pause</span>
+  </div>
+</section>
+
+<!-- ============ GAME SCREEN ============ -->
+<section id="game-screen" class="screen hidden">
+
+  <canvas id="game-canvas"></canvas>
+
+  <!-- HUD top bar -->
+  <div id="hud-top">
+    <div id="hud-player" class="hud-panel">
+      <div class="bar-track hp-track">
+        <div id="hp-fill" class="bar-fill hp-fill"></div>
+        <span id="hp-text" class="bar-label">❤ 100 / 100</span>
+      </div>
+    </div>
+
+    <div id="hud-wave" class="hud-panel">
+      <span class="wave-label">🌊 WAVE</span>
+      <span id="wave-num">1</span><span class="wave-slash">/</span><span id="wave-total">3</span>
+    </div>
+
+    <div id="hud-right" class="hud-panel">
+      <div class="hud-stat">💀 <span id="enemies-left">0</span></div>
+      <div class="hud-stat">⭐ <span id="score-num">0</span></div>
+      <div id="weapon-chip"><span id="weapon-icon">⚔️</span><span id="weapon-name">Sword</span></div>
+      <button id="pause-btn" title="Pause">❚❚</button>
+    </div>
+  </div>
+
+  <!-- attack cooldown -->
+  <div id="hud-attack">
+    <div id="attack-cd-ring"></div>
+    <div id="attack-icon">⚔️</div>
+  </div>
+
+  <div id="float-layer"></div>
+  <div id="wave-banner" class="hidden"></div>
+  <div id="objective">Defeat all enemies to unlock the house.</div>
+  <canvas id="minimap" width="150" height="150"></canvas>
+
+  <!-- pause overlay -->
+  <div id="pause-overlay" class="overlay hidden">
+    <h2>PAUSED</h2>
+    <button id="resume-btn" class="action-btn">Resume</button>
+    <button id="quit-btn" class="action-btn secondary">Quit to Menu</button>
+  </div>
+</section>
+
+<section id="level-complete-screen" class="screen hidden">
+  <h1 class="game-title win">LEVEL COMPLETE</h1>
+  <div id="level-complete-stats" class="stats-box"></div>
+  <button id="next-level-btn" class="action-btn">Next Level</button>
+  <button id="complete-restart-btn" class="action-btn secondary">Restart</button>
+</section>
+
+<!-- ============ GAME OVER SCREEN ============ -->
+<section id="gameover-screen" class="screen hidden">
+  <h1 class="game-title fail">YOU HAVE FALLEN</h1>
+  <div id="gameover-stats" class="stats-box"></div>
+  <button id="restart-btn" class="action-btn">Try Again</button>
+  <button id="menu-btn" class="action-btn secondary">Weapon Select</button>
+</section>
+
+<!-- ============ VICTORY SCREEN ============ -->
+<section id="victory-screen" class="screen hidden">
+  <h1 class="game-title win">FOREST CLEARED</h1>
+  <p class="game-subtitle">All 3 waves defeated. You survived.</p>
+  <div id="victory-stats" class="stats-box"></div>
+  <button id="victory-restart-btn" class="action-btn">Play Again</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
